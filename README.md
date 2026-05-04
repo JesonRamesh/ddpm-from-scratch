@@ -48,9 +48,11 @@ Three non-trivial bugs found and resolved:
 
 ## What I learned
 
-[Write 3–4 sentences here in your own words. For example: what the posterior variance
-term does, what surprised you about the implementation, what the EDM paper clarified
-about the design decisions you made.]
+The most counterintuitive moment in building this was realising that the sampling loop deliberately adds noise back at every step, even though the entire goal is to remove it. It initially felt like a contradiction, but it became clear that without it, the model collapses and every sample converges to the same average output, and you lose all diversity. The noise is what keeps each generated image its own thing.
+
+Reading the EDM paper after implementing DDPM also changed how I think about the field. What had felt like three separate ideas, DDPM, DDIM, and score matching, turned out to be the same underlying geometry expressed differently. That unification made the earlier design decisions feel less arbitrary and more like deliberate points on a map I could now read properly.
+
+The most practically useful lesson came from a bug: I called sample() inside the training loop before defining it further down in the file. Python executed the file top to bottom, hit the call before the definition existed, and failed. It was a simple mistake, but it made execution order feel concrete and real in a way that reading about it never had.
 
 ## References
 
